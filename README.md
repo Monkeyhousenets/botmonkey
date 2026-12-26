@@ -47,6 +47,26 @@ What especially makes it work is Claude's voice mode. I talk with Claude about t
 
 I now use BotMonkey instead of typing comments on the pages Claude makes for me in the Claude app. Sometimes it's just easier to circle the thing, draw an arrow and say what I want.
 
+## Wake a whole Claude project
+
+If you use a project in Claude Code, your shots can wake the project instead of a single chat. That's how I use it. I send a shot from whatever I'm doing, the project says it got it, and the work goes to the right thread.
+
+```mermaid
+flowchart TD
+    A["You send a shot"] --> B["Your private inbox"]
+    B --> C["One thread wakes up and reads it"]
+    C --> D["The project chat says: Got your shot"]
+    D --> E["The thread that owns that work does it"]
+```
+
+Paste this into your project's chat:
+
+```
+Set up BotMonkey for this project. Follow https://github.com/Monkeyhousenets/botmonkey/blob/main/SETUP.md
+```
+
+This uses the GitHub way of setting up. If you already have an inbox, Claude can move it to the project, and the app stays as it is. The steps Claude follows are in [SETUP.md](SETUP.md#connect-a-claude-project).
+
 ## What it does
 
 - **Screenshot:** tap the bubble and the screen goes to Claude.

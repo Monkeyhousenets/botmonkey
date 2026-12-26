@@ -8,6 +8,10 @@ To keep your shots on your own server, paste this to Claude Code running on that
 
 > Set up BotMonkey on this server. Follow https://github.com/Monkeyhousenets/botmonkey/blob/main/SETUP.md
 
+To have your shots wake a whole Claude project, paste this into that project's chat:
+
+> Set up BotMonkey for this project. Follow https://github.com/Monkeyhousenets/botmonkey/blob/main/SETUP.md
+
 ---
 
 You are setting up a floating bubble app that sends its owner's screenshots, photos and spoken words to you. Do everything you can yourself. Ask one thing at a time, in plain words, and give a direct link for anything only the owner can do.
@@ -29,6 +33,8 @@ Tell them this at the start, so there are no surprises:
 - send the first test shot
 
 ## 1. Pick the route
+
+If the owner said "for this project", or you are working in a Claude project, use the **GitHub** route and read [Connect a Claude project](#connect-a-claude-project) before you start.
 
 If the owner already said which one they want, use that. "On this server" means **own computer**, and you should be running on it. Otherwise, look at where you are running before you ask anything.
 
@@ -126,3 +132,34 @@ Save the settings note described in the skill, without any key. Then tell the ow
 - a quick tap with no words or marks is saved but doesn't wake you, because taps can be accidents
 - a screenshot shows everything on the screen
 - the GitHub key stops after 90 days, and how to make the next one
+
+## Connect a Claude project
+
+Do this when the owner wants shots to wake a project: a main chat with a coordinator, and threads that do the work. It uses the GitHub route, because a project's threads run in the cloud and can't see a folder on the owner's computer.
+
+**How it works:** one thread, the receiver, watches the doorbell. A shot wakes it. It reads the shot and tells the main chat, and the main chat sends the work to the right thread.
+
+1. **Make one receiver thread.** If you are the coordinator, start a thread named "Answer my shots" and give it this page. If you are already in a thread, ask the owner or the coordinator whether this one should be the receiver. It should do nothing but receive shots, so long work never delays the next one.
+2. **Give the project the inbox.** If there is no inbox yet, follow route 2A from the receiver thread. If there is one, reuse its repo and doorbell. Don't make a second one, and don't change anything in the app. Either way, the project needs access to the inbox repo. If the receiver can't open it, ask the owner to add the repo in the project's settings.
+3. **Have only one receiver.** If an earlier session is watching this inbox, ask the owner to tell it "Stop watching my BotMonkey inbox" first. Otherwise every shot is handled twice.
+4. **Subscribe from the receiver thread itself.** The session that subscribes to the doorbell is the one that wakes. If the coordinator subscribes, shots go to the main chat instead.
+5. **Save the rules in project memory,** so that every thread and any later receiver knows them. Never save a key.
+
+   ```
+   BotMonkey shots
+   - Receiver: the thread "Answer my shots". No other thread watches the inbox.
+   - Inbox: THEIR-NAME/botmonkey-inbox. Doorbell: pull request NUMBER. Keep it open and never merge it.
+   - Last handled: TIME of the newest shot already dealt with.
+   - For each shot, the receiver reads it, saves the picture in the project's shared files,
+     and sends the main chat the time, the picture's path, the owner's exact words,
+     what the marks point at, and which thread should have it.
+   - The coordinator posts one "Got your shot" line with the picture right away, then sends
+     the work to the thread that owns it. If no thread does, it answers or starts one.
+   - A question gets an answer. Nothing is built from a question.
+   ```
+
+6. **Test the whole path.** Ask the owner for a marked shot with a few words. It is finished when the shot woke the receiver by itself and the main chat posted the line with the picture.
+
+If the project has no shared files or no memory, keep the rules in the receiver thread and attach the picture there. If the receiver can't message the main chat, it should post the line in its own thread, and you should tell the owner that is where to look.
+
+**More than one project:** the app sends to one inbox at a time, so choose one project to receive the shots.
