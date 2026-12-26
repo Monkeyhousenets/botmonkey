@@ -111,6 +111,19 @@ The setup screen has a button for Claude and one for Codex. The setup guide and 
 - **To see your screen:** Android asks when you turn the bubble on. On Android 15 and newer, locking the phone ends screen sharing, so your next screenshot asks again.
 - **To write down what you say:** the speech model is a one-time download of about 114 MB, on Wi-Fi only. After that, your voice stays on the phone.
 
+## Pick how it hears you
+
+You can choose the speech model on the app's main screen, under **Speech engine**. They all run on your phone. My favorite so far is **Streaming + Parakeet**: the words show up while I'm still talking, then Parakeet fixes the mistakes when I pause.
+
+| Model | Download | What it's like |
+|---|---|---|
+| **Streaming + Parakeet** (my pick) | About 776 MB | Words appear while you talk, then get corrected |
+| **Streaming** (the app starts with this) | About 114 MB | Words appear while you talk, with more mistakes |
+| **Parakeet** | About 662 MB | Most accurate, but the words come after you pause |
+| **Moonshine** | About 142 MB | Smaller and faster than Parakeet |
+
+Streaming + Parakeet runs two models at once, so it uses about 1.2 GB of memory while you talk. If your phone struggles with it, go back to Streaming. The models are for English.
+
 ## What it runs on
 
 | Device | Status |
