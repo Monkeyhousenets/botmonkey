@@ -1,0 +1,12 @@
+{
+  "name": "botmonkey",
+  "description": "A monkey for your bots: the Claude half of BotMonkey.",
+  "owner": { "name": "Monkeyhouse" },
+  "plugins": [
+    {
+      "name": "botmonkey",
+      "source": "./plugin",
+      "description": "Receives your BotMonkey shots: says it got each one, reads it, handles or routes it, and reports back."
+    }
+  ]
+}

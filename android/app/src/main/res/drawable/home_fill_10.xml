@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home screen's light fill with 10 dp corners: the grey "more" box and the mode chips (docs/home .more, .m). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/home_fill" />
+    <corners android:radius="10dp" />
+</shape>

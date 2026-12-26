@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# the inbox address and token, baked in at build time; never in git
+build-config/

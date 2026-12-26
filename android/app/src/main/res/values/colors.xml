@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- From the markup demo: page, panel, ink, dim text, Claude orange (also the bubble disc and the
+         launcher and shortcut icon background). -->
+    <color name="cb_bg">#EEF1F3</color>
+    <color name="cb_card">#FFFFFF</color>
+    <color name="cb_ink">#0C0F12</color>
+    <color name="cb_dim">#56606A</color>
+    <color name="claude_orange">#D97757</color>
+    <!-- The bubble orange: the launcher icon matches the bubble. -->
+    <color name="am_orange">#D97757</color>
+    <!-- The home screen (the design demo, 0.5.3): light fill of the tiles, chips and "more" box, row lines, text. -->
+    <color name="home_fill">#F6F4F0</color>
+    <color name="home_line">#E4E0D8</color>
+    <color name="home_text">#333333</color>
+    <color name="home_mut">#6B6B6B</color>
+</resources>

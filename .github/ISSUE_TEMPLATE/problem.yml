@@ -1,0 +1,24 @@
+name: Something isn't working
+description: Tell me what happened.
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Please don't attach private screenshots, and never paste a key or token."
+  - type: input
+    id: device
+    attributes:
+      label: Your phone or computer
+      placeholder: "Pixel 9, Android 16"
+    validations:
+      required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: Where do your shots go?
+      options: [GitHub, My own server, Not set up yet]
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+    validations:
+      required: true

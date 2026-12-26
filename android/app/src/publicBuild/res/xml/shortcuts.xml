@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shareable app's copy of src/main/res/xml/shortcuts.xml: the same shortcut, pointed at its package. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="claude_bubble"
+        android:enabled="true"
+        android:icon="@drawable/ic_claude_shortcut"
+        android:shortcutShortLabel="@string/claude_bubble"
+        android:shortcutLongLabel="@string/claude_bubble">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.monkeyhouse.botmonkey"
+            android:targetClass="com.monkeyhouse.claudebubble.ClaudeBubbleActivity" />
+    </shortcut>
+</shortcuts>

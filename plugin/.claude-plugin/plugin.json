@@ -1,0 +1,7 @@
+{
+  "name": "botmonkey",
+  "version": "1.0.0",
+  "description": "Receives your BotMonkey shots: says it got each one, reads it, handles or routes it, and reports back.",
+  "author": { "name": "Monkeyhouse" },
+  "license": "MIT"
+}

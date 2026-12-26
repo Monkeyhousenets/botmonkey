@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shareable app's test build (-PpublicBuild=test): its shown name, to tell it from the real BotMonkey. -->
+<resources>
+    <string name="app_name">BotMonkey public test</string>
+    <string name="claude_bubble">BotMonkey public test</string>
+    <string name="claude_bubble_on">BotMonkey public test is on</string>
+    <string name="claude_bubble_overlay_why">The bubble floats over your other apps, so Android needs \"Display over other apps\" turned on for BotMonkey public test. Turn it on, then come back.</string>
+    <string name="update_title">Update BotMonkey public test?</string>
+</resources>

@@ -1,0 +1,11 @@
+# Starts the inbox with your computer (Linux). See docs/setup-server.md.
+[Unit]
+Description=BotMonkey inbox
+
+[Service]
+ExecStart=/usr/bin/python3 %h/botmonkey/server/inbox.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

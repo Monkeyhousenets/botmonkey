@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ClaudeBubble" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/claude_orange</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/claude_orange</item>
+        <item name="android:windowBackground">@color/cb_bg</item>
+        <item name="android:statusBarColor">@color/cb_bg</item>
+        <item name="android:navigationBarColor">@color/cb_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+    </style>
+
+    <!-- The see-through turn-on steps. -->
+    <style name="Theme.ClaudeBubble.Translucent" parent="Theme.ClaudeBubble">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+    <!-- The markup editor: full screen, black behind the screenshot, no animation in or out. -->
+    <style name="Theme.ClaudeBubble.Editor" parent="Theme.ClaudeBubble">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="ThemeOverlay.ClaudeBubble.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/cb_card</item>
+        <item name="colorSurfaceContainerHigh">@color/cb_card</item>
+        <item name="colorPrimary">@color/cb_ink</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ClaudeBubble.Shape.Dialog</item>
+    </style>
+
+    <style name="ClaudeBubble.Shape.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <!-- The home screen's mode chips and key labels (docs/home .m, .key). -->
+    <style name="HomeKeyText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">5dp</item>
+        <item name="android:textColor">@color/cb_ink</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

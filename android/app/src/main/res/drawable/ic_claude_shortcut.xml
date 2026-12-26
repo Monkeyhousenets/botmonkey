@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agent Monkey: the white monkey mark on the bubble orange. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/am_orange" />
+    <foreground android:drawable="@drawable/ic_claude_shortcut_fg" />
+</adaptive-icon>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shareable app (-PpublicBuild) only: merged over src/main/AndroidManifest.xml. The settings files with
+     the GitHub token and the server key are left out of every backup (allowBackup stays false; the rules say
+     the same thing for any device that backs up anyway). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        tools:ignore="UnusedAttribute">
+
+        <!-- The first-open intro, and later the setup screen. No other build has it. -->
+        <activity
+            android:name="com.monkeyhouse.claudebubble.intro.IntroActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

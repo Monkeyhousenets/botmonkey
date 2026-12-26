@@ -1,0 +1,15 @@
+# Build output and local machine files
+.gradle/
+build/
+local.properties
+*.apk
+*.keystore
+*.jks
+.idea/
+*.iml
+captures/
+__pycache__/
+# Paparazzi's raw output; the curated PNGs live in the scratch folder, not in git
+android/app/src/test/snapshots/
+android/app/build/
+android/app/libs/

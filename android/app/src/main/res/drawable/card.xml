@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A white panel with 22 dp corners (docs/home .card, 0.5.3), like the demo's bands. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/cb_card" />
+    <corners android:radius="22dp" />
+</shape>

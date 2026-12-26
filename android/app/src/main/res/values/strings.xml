@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BotMonkey</string>
+    <string name="claude_bubble">BotMonkey</string>
+    <string name="claude_bubble_on">BotMonkey is on</string>
+    <string name="claude_bubble_how">Tap the bubble to send your screen, a photo or your words to Claude. Hold it to mark up first. Double tap it to switch between screenshots, photos and Talk mode. Drag it onto the ✕ to close it.</string>
+    <string name="claude_bubble_stop">Stop</string>
+    <string name="claude_bubble_overlay_why">The bubble floats over your other apps, so Android needs \"Display over other apps\" turned on for BotMonkey. Turn it on, then come back.</string>
+    <string name="claude_bubble_open_setting">Open setting</string>
+    <string name="claude_bubble_not_now">Not now</string>
+
+    <!-- The app's own screen -->
+    <string name="main_bubble">Bubble</string>
+    <string name="main_settings">Settings</string>
+    <string name="main_hold_time">Hold time</string>
+    <string name="main_hold_help">Used for every hold. The default is 0.3 s.</string>
+    <string name="main_words_size">Text size</string>
+    <string name="main_words_sample">Your words look like this while you talk.</string>
+    <string name="main_words_help">This is the size of your words while you speak. The default is 13.</string>
+    <string name="main_no_inbox">This build has no inbox address, so the bubble can\'t send anything.</string>
+    <string name="main_speech">Speech</string>
+    <string name="main_speech_help">Hold the bubble and talk while you draw. Speed numbers show up here after you\'ve used it.</string>
+    <!-- %1$s is the average wait, e.g. "1.4 s"; it is shown bold. -->
+    <string name="home_engine">Speech engine</string>
+    <string name="home_wait">Your words show up %1$s after you stop talking</string>
+    <string name="home_wait_streaming">Your words show up as you talk and are final %1$s after you stop.</string>
+    <string name="home_key_pause">Pause it waits for</string>
+    <string name="home_key_write">Writing the words</string>
+    <string name="home_key_slowest">Slowest phrase</string>
+    <string name="main_version">Version %1$s</string>
+    <string name="update_to">Update to %1$s</string>
+    <string name="update_title">Update BotMonkey?</string>
+    <string name="update_now">Update</string>
+    <string name="update_downloading">Downloading the update…</string>
+</resources>

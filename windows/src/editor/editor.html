@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' blob:; font-src 'self'">
+<title>BotMonkey markup</title>
+<link rel="stylesheet" href="editor.css">
+</head><body>
+<div class="scr" id="scr">
+  <canvas id="cv" aria-label="Markup canvas: draw with the pen or your finger, hold on a mark to pick it"></canvas>
+  <button class="x" id="clear" aria-label="Throw the shot away"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="#222" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="mic" id="mic" aria-label="Talk: turn your words into text" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><svg class="stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg></button>
+  <div class="words" id="words" role="region" aria-label="Your words">
+    <div class="wh" id="wh"></div>
+    <div class="wt" id="wt" data-ph="" aria-label="Your words, tap to fix them" tabindex="0"></div>
+  </div>
+  <div class="hold" id="hold"></div>
+  <div class="chip" id="chip" role="toolbar" aria-label="Picked mark"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="psheet" id="sheet" role="dialog" aria-label="Pen settings"></div>
+  <div class="tbar" role="toolbar" aria-label="Markup tools">
+    <button id="t-pen" aria-label="Pen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><i class="dot" id="d-pen"></i></button>
+    <button id="t-arrow" aria-label="Arrow" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M10 5h9v9"/></svg><i class="dot" id="d-arrow"></i></button>
+    <button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 010 10h-2"/></svg></button>
+    <button id="redo" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l5 5-5 5"/><path d="M20 12H9a5 5 0 000 10h2"/></svg></button>
+    <button class="send" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>Send</button>
+  </div>
+</div>
+<script src="words.js"></script>
+<script src="penart.js"></script>
+<script src="editor.js"></script>
+<script src="voice.js"></script>
+</body></html>

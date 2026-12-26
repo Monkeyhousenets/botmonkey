@@ -1,0 +1,75 @@
+/* The markup editor, copied from the approved demo's CSS (the design demo) and the voice demo
+   (the design demo). 1 CSS px = 1 dp on the phone: every size, color, radius, shadow and font is
+   the demo's. The only change is WHERE things sit, because the phone is tall and a computer screen is wide:
+   the demo placed the bar, sheet and words box by percent of a 411 x 891 dp phone screen. Here the bar
+   and sheet keep the phone's widths (362 and 387 px) centered at the bottom, the ✕ and mic sit in the
+   top corners, and the words box hangs under the mic at the phone's width (378 px). */
+@font-face{font-family:Inter;font-weight:400;src:url(../../assets/fonts/inter_regular.ttf)}
+@font-face{font-family:Inter;font-weight:500;src:url(../../assets/fonts/inter_medium.ttf)}
+@font-face{font-family:Inter;font-weight:600 700;src:url(../../assets/fonts/inter_semibold.ttf)}
+:root{--acc:#d97757;--blue:#2b7bd6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font:16px/1.5 Inter,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.scr{position:fixed;inset:0;overflow:hidden;background:#000 center/100% 100% no-repeat}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.tbar{position:absolute;left:50%;width:362px;margin-left:-181px;bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:2px;background:#fffffff2;border-radius:24px;padding:4px 6px;box-shadow:0 2px 10px #0003}
+.tbar button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#222;position:relative}
+.tbar button[aria-pressed=true]{background:#dfe6ee}
+.tbar button:disabled{opacity:.3;cursor:default}
+.tbar button:focus-visible{outline:3px solid var(--blue)}
+.tbar .send{background:var(--acc);color:#fff;width:auto;padding:0 12px;border-radius:19px;font:600 13px Inter;gap:4px;display:flex}
+.tbar .send[aria-busy=true]{opacity:.7}
+.tbar svg{width:20px;height:20px}
+.tbar .dot{position:absolute;bottom:3px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;border:1px solid #0005}
+.x{position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;box-shadow:0 1px 6px #0003;color:#222;border:0;cursor:pointer;padding:0;z-index:4}
+.x svg{width:14px;height:14px}
+.chip{position:absolute;display:none;align-items:center;gap:4px;background:#16191cf2;color:#fff;border-radius:20px;padding:4px 6px;box-shadow:0 3px 12px #0005;z-index:3}
+.chip button{all:unset;cursor:pointer;height:30px;min-width:30px;border-radius:15px;display:grid;place-items:center;font:600 12px Inter}
+.chip .del{padding:0 8px;background:#ffffff1f;display:flex;gap:4px}
+.chip button:focus-visible{outline:2px solid #fff}
+.chip .st{padding:0 10px 0 6px;background:#ffffff1f;display:flex;gap:6px}
+.chip .st i{width:16px;height:16px;border-radius:50%;border:2px solid #fff}
+.psheet{position:absolute;left:50%;width:387px;margin-left:-193.5px;bottom:102px;background:#fff;color:#222;border-radius:22px;box-shadow:0 6px 24px #0005;padding:4px 12px 10px;display:none;z-index:5;touch-action:none}
+.psheet.on{display:block}
+.psheet .hd{display:flex;align-items:center;justify-content:space-between;font:600 13px Inter}
+.psheet .grab{width:36px;height:4px;border-radius:2px;background:#0003;margin:4px auto 2px}
+.psheet .close{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#eef1f4;font:600 15px Inter}
+.psheet .close svg{width:12px;height:12px}
+.pens{position:relative;display:flex;justify-content:center;gap:34px;height:100px;overflow:hidden;background:#fbfbfb;align-items:flex-end;border-bottom:1px solid #0001;margin:0 -12px;padding:0 12px}
+.pens button{all:unset;cursor:pointer;width:34px;height:74px;display:block;transform:translateY(14px);transition:transform .15s}
+.pens button[aria-pressed=true]{transform:translateY(0)}
+.pens button svg{display:block}
+.pens .pv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sz{display:flex;align-items:center;gap:8px;margin:10px 0 6px}
+.sz button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;font:500 22px Inter}
+.sz input{flex:1;accent-color:#2b7bd6;height:28px}
+.sz output{min-width:30px;font:600 14px Inter;text-align:center;background:#eef1f4;border-radius:12px;padding:3px 6px}
+.cols{display:flex;justify-content:space-between;gap:4px}
+.cols button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid #0003}
+.cols svg{width:16px;height:16px}
+.psheet button:focus-visible{outline:2px solid #2b7bd6}
+.hold{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px dashed #16191c;pointer-events:none;display:none}
+.hold.on{display:block;animation:grow .5s linear forwards}
+@keyframes grow{from{transform:scale(.3);opacity:.4}to{transform:scale(1);opacity:1}}
+.toast{position:absolute;left:50%;top:44%;transform:translateX(-50%);background:#16191c;color:#fff;font:600 13px Inter;padding:8px 14px;border-radius:18px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6}
+.toast.on{opacity:1}
+/* voice (the design demo) */
+.mic{position:absolute;right:16px;top:16px;width:34px;height:34px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;box-shadow:0 1px 6px #0003;color:#222;border:0;cursor:pointer;padding:0;z-index:4}
+.mic svg{width:19px;height:19px}
+.mic .stop{display:none}
+.mic[aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 6px #16191c55}
+.mic[aria-pressed=true] .ico{display:none}.mic[aria-pressed=true] .stop{display:block}
+.mic:focus-visible,.x:focus-visible{outline:3px solid var(--blue)}
+.words{position:absolute;right:16px;width:378px;top:76px;background:#16191cf0;color:#fff;border-radius:16px;padding:7px 10px 8px;box-shadow:0 3px 12px #0005;z-index:4;display:none;font:400 12.5px/1.35 Inter}
+.words.on{display:block}
+.words .wh{display:flex;align-items:center;gap:6px;font:600 11px Inter;color:#ffffffc0;min-height:22px}
+.words .wh .sp{flex:1}
+.words .lv{display:flex;gap:2px;align-items:center;height:14px}
+.words .lv i{width:3px;border-radius:2px;background:#fff;height:3px;transition:height .08s}
+.words .wt{max-height:5.4em;overflow:auto;cursor:text;outline:0;white-space:pre-wrap;word-break:break-word;user-select:text}
+.words .wt .new{background:#ffffff26;border-radius:4px}
+.words .wt:empty::before{content:attr(data-ph);color:#ffffff80}
+.words button{all:unset;cursor:pointer;height:22px;border-radius:11px;padding:0 8px;background:#ffffff24;font:600 11px Inter;color:#fff;display:grid;place-items:center}
+.words button:focus-visible{outline:2px solid #fff}
+.words textarea{width:100%;min-height:5.4em;max-height:8em;border:0;border-radius:8px;padding:6px;font:400 13px/1.35 Inter;resize:none;background:#fff;color:#111;user-select:text}
+@media(prefers-reduced-motion:reduce){.hold.on{animation:none}.words .lv i{transition:none}}
