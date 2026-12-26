@@ -4,7 +4,9 @@
 
 **Show Claude what you mean without leaving the app you're in.** BotMonkey is a small bubble that floats over your phone screen. Tap it to send Claude a screenshot. Hold it to draw on the picture and talk while you draw.
 
-It's made mainly for phones and works best on a touchscreen, with a finger or a pen. A mouse works too. A Windows version is in the works.
+**Android only for now.** I use it every day on a Galaxy S23 Ultra, and it needs Android 12 or newer. There is no iPhone version. [See what it runs on](#what-it-runs-on).
+
+It works best on a touchscreen, with a finger or a pen. A mouse works too. A Windows version is in the works.
 
 | Tap to send your screen | Hold to draw and talk | Or just talk |
 |---|---|---|
